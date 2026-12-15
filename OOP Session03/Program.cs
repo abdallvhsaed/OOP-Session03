@@ -73,6 +73,120 @@
 
             #endregion
 
+            #region Practical
+            // a. Create a Driver
+            Driver driver = new Driver(1, "Ahmed Mohamed", "01000000000");
+
+            // b. Create a DeliveryCenter
+            DeliveryCenter center = new DeliveryCenter(10);
+
+            // c. Assign the Driver to the DeliveryCenter
+            center.Driver = driver;
+
+            // d. Create one StandardShipment
+            Shipment standard = new StandardShipment(
+                "SH001",
+                "Laptop",
+                3,
+                80m,
+                new DeliveryAddress("Cairo", "Tahrir", "12")
+            );
+
+            // e. Create one ExpressShipment
+            Shipment express = new ExpressShipment(
+                "SH002",
+                "Mobile Phone",
+                2,
+                60m,
+                30m,
+                new DeliveryAddress("Giza", "Haram", "45")
+            );
+
+            // f. Create one InternationalShipment
+            Shipment international = new InternationalShipment(
+                "SH003",
+                "Television",
+                8,
+                120m,
+                "Germany",
+                100m,
+                new DeliveryAddress("Berlin", "Alexanderplatz", "9")
+            );
+
+            // g. Add all shipments to the DeliveryCenter
+            center.AddShipment(standard);
+            center.AddShipment(express);
+            center.AddShipment(international);
+
+            // h. Print all shipments using PrintAllShipments()
+            center.PrintAllShipments();
+
+            // i. Call DeliveryHelper.PrintShipmentDetails() for each shipment
+            Console.WriteLine("Printing Using DeliveryHelper...");
+            Console.WriteLine();
+            DeliveryHelper.PrintShipmentDetails(standard);
+            DeliveryHelper.PrintShipmentDetails(express);
+            DeliveryHelper.PrintShipmentDetails(international);
+            Console.WriteLine("----------------------------------------");
+            Console.WriteLine();
+
+            // j. Demonstrate both versions of UpdateWeight()
+            Console.WriteLine("Updating Weight...");
+            Console.WriteLine();
+            Console.WriteLine($"Original Weight : {standard.Weight} KG");
+
+            standard.UpdateWeight(5);
+            Console.WriteLine($"Updated Weight : {standard.Weight} KG");
+
+            standard.UpdateWeight(5, 0.5);
+            Console.WriteLine($"Updated Weight After Packing : {standard.Weight} KG");
+            Console.WriteLine();
+            Console.WriteLine("----------------------------------------");
+            Console.WriteLine();
+
+            // k. Build a Shipment[] holding mixed types and print all of them in a loop
+            Console.WriteLine("Printing Using Shipment[]...");
+            Console.WriteLine();
+            Shipment[] mixedShipments = { standard, express, international };
+            foreach (Shipment s in mixedShipments)
+            {
+                if (s is StandardShipment)
+                    Console.WriteLine("Standard Shipment...");
+                else if (s is ExpressShipment)
+                    Console.WriteLine("Express Shipment...");
+                else if (s is InternationalShipment)
+                    Console.WriteLine("International Shipment...");
+
+                Console.WriteLine();
+            }
+            Console.WriteLine("----------------------------------------");
+
+            // l. Demonstrate the sealed class and sealed method
+            CompletedShipment completed = new CompletedShipment(
+                "SH004",
+                "Books",
+                1.5,
+                50m,
+                DateTime.Today,
+                new DeliveryAddress("Alexandria", "Corniche", "21")
+            );
+
+            PriorityInternationalShipment priorityIntl = new PriorityInternationalShipment(
+                "SH005",
+                "Medical Device",
+                4,
+                150m,
+                "UAE",
+                120m,
+                new DeliveryAddress("Dubai", "Sheikh Zayed", "101")
+            );
+            priorityIntl.GenerateCustomsReport();
+
+            // لو حاولت تعمل كلاس يرث من CompletedShipment أو override لـ GenerateCustomsReport:
+            // الكومبايلر هيرفض لأن CompletedShipment sealed class و GenerateCustomsReport sealed method.
+            #endregion
         }
     }
+            
 }
+
